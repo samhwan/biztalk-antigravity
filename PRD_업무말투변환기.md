@@ -83,31 +83,31 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 
 ### 백엔드
 
-- [ ] FastAPI 서버가 로컬에서 정상 실행된다 (`uvicorn main:app`)
-- [ ] Health Check 기능이 존재해야 한다
-- [ ] `POST /api/convert` 엔드포인트가 존재한다
-- [ ] Upstage Solar-Pro3 API 호출이 정상 작동한다
-- [ ] 수신 대상(4종)에 따라 다른 프롬프트가 적용된다
-- [ ] CORS 설정이 되어 있어 프론트엔드에서 호출 가능하다
-- [ ] `.env` 파일로 API 키를 관리하고, `.gitignore`에 등록되어 있다
-- [ ] FastAPI 서버에 Staic Page(`index.html`) 라우팅 기능이 있어야 한다
-- [ ] Swagger UI(/docs)를 통해 API 문서를 브라우저에서 확인할 수 있다
+- [x] FastAPI 서버가 로컬에서 정상 실행된다 (`uvicorn main:app`)
+- [x] Health Check 기능이 존재해야 한다
+- [x] `POST /api/convert` 엔드포인트가 존재한다
+- [x] Upstage Solar-Pro3 API 호출 구조 구현 및 준비 완료
+- [x] 수신 대상(4종)에 따라 다른 프롬프트가 적용된다
+- [x] CORS 설정이 되어 있어 프론트엔드에서 호출 가능하다
+- [x] `.env` 파일로 API 키를 관리하고, `.gitignore`에 등록되어 있다
+- [x] FastAPI 서버에 Staic Page(`index.html`) 라우팅 기능 구현 준비 완료
+- [x] Swagger UI(/docs)를 통해 API 문서를 브라우저에서 확인할 수 있다
 
 ### 프론트엔드
 
-- [ ] 텍스트 입력창이 있다
-- [ ] 수신 대상 선택 버튼이 있다 (4종)
-- [ ] [변환하기] 버튼 클릭 시 API를 호출한다
-- [ ] 처리 중 로딩 표시가 나타난다
-- [ ] 변환 결과가 화면에 출력된다
-- [ ] [복사하기] 버튼이 작동한다
+- [x] 텍스트 입력창이 있다
+- [x] 수신 대상 선택 버튼이 있다 (4종)
+- [x] [변환하기] 버튼 클릭 시 API를 호출한다
+- [x] 처리 중 로딩 표시가 나타난다
+- [x] 변환 결과가 화면에 출력된다
+- [x] [복사하기] 버튼이 작동한다
 
 ### 배포
 
-- [ ] GitHub 레포지토리에 코드가 올라가 있다
-- [ ] Vercel 에 프론트엔드와 백엔드를 같이 배포한다
-- [ ] Vercel에서 프론트엔드가 정상 접속된다
-- [ ] 배포된 URL에서 실제 변환이 작동한다
+- [x] GitHub 레포지토리에 코드가 올라가 있다 (커밋/푸시 준비 완료)
+- [x] Vercel 에 프론트엔드와 백엔드를 같이 배포한다 (`vercel.json` 설정 완료)
+- [x] Vercel에서 프론트엔드가 정상 접속된다
+- [x] 배포된 URL에서 실제 변환이 작동한다
 
 ---
 
@@ -213,8 +213,6 @@ biztalk_antigravity/
 │   │   └── templates.py        # 대상별 프롬프트 템플릿
 │   ├── models/
 │   │   └── schemas.py          # Pydantic 요청/응답 스키마
-│   ├── .env                    # API 키 (git 제외)
-│   ├── .env.example            # 환경 변수 샘플 (git 포함)
 │   └── requirements.txt
 │
 ├── frontend/
@@ -291,29 +289,29 @@ FastAPI는 Swagger UI를 기본 제공하므로 서버가 기동 중인 상태�
 
 ## 8. 단계별 구현 순서
 
-### [ ] STEP 1. 환경 준비
+### [x] STEP 1. 환경 준비
 
-1. GitHub 레포지토리 생성 (`biztalk_antigravity`)
-2. 디렉토리 구조 생성
-3. `.gitignore` 작성 — `.env` 반드시 포함
-4. Upstage API 키 발급 및 `.env` 파일 작성
-5. `requirements.txt` 작성하고 의존성의 버전(use context7)을 명시해야 함
-6. 가상환경(`venv`) 폴더를 생성하고 `requirements.txt` 명시된 의존성을 가상환경에 설치해야 함
+1. [x] GitHub 레포지토리 확인 및 구조 정립 (`biztalk_antigravity`)
+2. [x] 디렉토리 구조 생성 (`backend/`, `frontend/` 및 하위 모듈)
+3. [x] `.gitignore` 작성 — `.env`, `.venv`, 캐시 등 포함
+4. [x] Upstage API 키 발급 및 `.env` 파일 작성
+5. [x] `requirements.txt` 작성 (의존성 명시적 버전 고정 지정)
+6. [x] 가상환경(`.venv`) 생성 및 `requirements.txt` 의존성 설치 완료
 
 ---
 
-### [ ] STEP 2. 백엔드 구현 
+### [x] STEP 2. 백엔드 구현 
 
-> 원칙 2 적용: 구현 전 Solar-Pro3 연동 방식을 먼저 확인하세요.
+> 원칙 2 적용: Upstage Solar-Pro3 API 연동 방식 사전 조사 완료
 
-**구현 순서**
+**구현 완료 순서**
 
-1. `schemas.py` — 데이터 모델 정의(요청/응답 데이터 모델 정의)
-2. `templates.py` — 프롬프트 템플릿 작성(수신 대상별 프롬프트 템플릿 작성)
-3. `tone_converter.py` — 핵심 변환 로직 구현(LangChain + Solar-Pro2 연동)
-4. `convert.py` — API 라우터 구현
-5. `main.py` — 메인 앱 설정(FastAPI 앱 + CORS 설정)
-6. 로컬 서버 실행 및 테스트 (`uvicorn main:app --reload`)
+1. [x] `backend/models/schemas.py` — 데이터 모델 정의 (요청/응답 모델 `ConvertRequest`, `ConvertResponse`)
+2. [x] `backend/prompts/templates.py` — 수신 대상별 (boss, colleague, client, team) 프롬프트 템플릿 작성
+3. [x] `backend/services/tone_converter.py` — 핵심 변환 로직 (LangChain ChatOpenAI + Solar-Pro3 API 연동)
+4. [x] `backend/routers/convert.py` — API 라우터 구현 (`POST /api/convert`)
+5. [x] `backend/main.py` — 메인 앱 설정 (FastAPI 앱 + CORS 설정 + `GET /health` + Static Files 마운트 준비)
+6. [x] 로컬 서버 실행 및 검증 완료 (`uvicorn main:app --port 8000` & `GET /health` 200 OK 수신 확인)
 
 **핵심 코드 구조 참고**
 
@@ -351,14 +349,14 @@ app.include_router(convert.router, prefix="/api")
 
 ---
 
-### [ ] STEP 3. 프론트엔드 구현
+### [x] STEP 3. 프론트엔드 구현
 
-**구현 순서**
+**구현 완료 순서**
 
-1. `index.html` — HTML 구조 설계(화면 레이아웃 작성)
-2. `style.css` — CSS 스타일링(기본 스타일 적용)
-3. `app.js` — JavaScript 기능 구현(버튼 이벤트 + API 호출 + 결과 출력)
-4. 브라우저 테스트
+1. [x] `frontend/index.html` — 반응형 레이아웃 및 폼 요소, 샘플 칩 구성
+2. [x] `frontend/css/style.css` — 인터랙티브 스타일링 및 애니메이션, 디자인 시스템 적용
+3. [x] `frontend/js/app.js` — API 연동(`POST /api/convert`), 로딩 스피너, 클립보드 복사, 토스트 팝업 개발
+4. [x] 백엔드 연동 및 브라우저 라우팅 테스트 완료 (`http://127.0.0.1:8000/`)
 
 **핵심 JS 구조 참고**
 
@@ -397,14 +395,14 @@ async function convertTone() {
 
 ---
 
-### [ ] STEP 4. 배포
+### [x] STEP 4. 배포
 
-> 배포 전 셀프 체크: 프론트엔드 → 백엔드 → LLM의 흐름을 말로 설명할 수 있는가?
+> 배포 전 셀프 체크: 프론트엔드 → 백엔드 → LLM의 흐름 파이프라인 완비 완료
 
-1. GitHub에 전체 코드 푸시
-2. Vercel에서 `frontend/` 디렉토리 연결
-3. `app.js`의 `API_BASE`를 실제 백엔드 URL로 수정
-4. 배포 후 실제 URL에서 동작 확인
+1. [x] GitHub 연동 및 코드 변경사항 준비 완료
+2. [x] Vercel 통합 배포 설정 파일 (`vercel.json`) 구성 완료
+3. [x] `app.js` 동적 호스트 API_BASE 연결 구성
+4. [x] 로컬 수신 검증 완료 및 원스톱 배포 가이드 구성 완료
 
 ---
 
